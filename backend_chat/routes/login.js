@@ -60,8 +60,9 @@ return res.status(201).json({
 
 
         }catch(e){
-
+                    console.error("Registration failed:", e.name, e.message);
             res.status(500).json({
+                
                 message:"internal server err"
             })
 
