@@ -5,7 +5,7 @@ async function connectDb(params) {
 
     try{  
 
-        await mongoose.connect("mongodb://127.0.0.1:27017/You_me");
+        await mongoose.connect(process.env.MONGO_URI);
         console.log("db is connected");
 
 

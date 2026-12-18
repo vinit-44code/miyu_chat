@@ -14,7 +14,7 @@ export default function MainChat({selectedConvo}){
          const FetchMessages = async () => {
            try {
              const res = await fetch(
-               `http://localhost:3000/api/messages/${selectedConvo._id}`,
+               `${import.meta.env.VITE_API_URL}/api/messages/${selectedConvo._id}`,
                { credentials: "include" }
              );
        

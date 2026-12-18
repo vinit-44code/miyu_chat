@@ -18,11 +18,12 @@ const app = express();
 app.use(express.json());
 app.use(cookies());
 
+
 const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173",
+    origin:  process.env.FRONTEND_URL,
     credentials: true
   }
 });
@@ -194,11 +195,11 @@ io.on("connection", (socket) => {
 
 database();
 
-const port = 3000;
+const port =  process.env.PORT || 3000;
 
 
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin: process.env.FRONTEND_URL,
     credentials:true
 }))
 
@@ -211,6 +212,6 @@ app.use("/api/users",user)
 
 
 server.listen(port, () => {
-  console.log("Server running on port 3000");
+  console.log(`Server running on port ${port}`);
 });
 

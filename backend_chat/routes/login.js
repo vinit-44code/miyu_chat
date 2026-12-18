@@ -5,6 +5,17 @@ const newUser = require("../models/user");
 const byscrpt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const validator = require("validator");
+require("dotenv").config();
+
+
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/"
+};
 
 
 router.post("/regi",async(req,res)=>{
@@ -38,12 +49,10 @@ router.post("/regi",async(req,res)=>{
                 { expiresIn: "1h" });
 
 
-                res.cookie("jwtToken", jwtToken, {
-    httpOnly: true,
-    secure: false,
-    sameSite: "lax",
-    maxAge: 60 * 60 * 1000
-});
+            res.cookie("jwtToken", jwtToken, {
+          ...cookieOptions,
+         maxAge: 60 * 60 * 1000
+           });
 
 return res.status(201).json({
     message: "account created"
@@ -62,7 +71,12 @@ return res.status(201).json({
             message:"request failed "
         })
     }
-
+console.log({
+  usernameProvided: Boolean(Newdata.Username),
+  emailProvided: Boolean(Newdata.Email),
+  passwordProvided: Boolean(Newdata.Password),
+  passwordLength: Newdata.Password?.length
+});
 
 })
 
@@ -86,13 +100,12 @@ let loginInfo = req.body;
 
                     if(passVaild){
                          const jwtToken = jwt.sign({userId : AccExist.id},process.env.JWT_SECRET,{expiresIn: "1h"});
-                           res.cookie("jwtToken",jwtToken,{
+                          
 
-                                                        httpOnly : true,
-                                                        secure :false,
-                                                        sameSite : "lax",
-                                                        maxAge : 60*60*1000
-                                                    });
+                             res.cookie("jwtToken", jwtToken, {
+                                    ...cookieOptions,
+                                    maxAge: 60 * 60 * 1000
+                                             });
 
                                                     return res.status(200).json({
                                                         message:"login success"
@@ -158,13 +171,7 @@ res.status(200).json(userLogin)
 router.post("/logout",(req,res)=>{
 
 
-res.clearCookie("jwtToken",{
-
-
-    httpOnly : true,
-    secure :false,
-    sameSite :"lax"
-})
+res.clearCookie("jwtToken", cookieOptions);
 
 return res.status(200).json({
 

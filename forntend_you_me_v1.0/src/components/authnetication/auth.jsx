@@ -27,18 +27,18 @@ const nevigate = useNavigate();
     e.preventDefault();
 
     try{
-            let res = await fetch(ToggleLogin?"http://localhost:3000/api/auth/regi":"http://localhost:3000/api/auth/login",{
+            let res = await fetch(ToggleLogin?`${import.meta.env.VITE_API_URL}/api/auth/regi`:`${import.meta.env.VITE_API_URL}/api/auth/login`,{
 
                 method: "POST",
 
                     headers: {
                         "content-type": "application/json"
                     },
-                    body : JSON.stringify(  ToggleLogin?{
+                    body : JSON.stringify(  ToggleLogin?UserInfo:{
                                              Email : UserInfo.Email,
                                              Password:UserInfo.Password
 
-                                }:UserInfo),
+                                }),
 
                                 credentials : "include"
 

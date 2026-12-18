@@ -29,7 +29,7 @@ export default function Sidebar({convo,SetConvo,me,setSelectedConvo}){
     const OpenConversation = async (reciverId) => {
   try {
     const res = await fetch(
-      "http://localhost:3000/api/conversation/convo",
+      `${import.meta.env.VITE_API_URL}/api/conversation/convo`,
       {
         method: "POST",
         headers: {
@@ -82,7 +82,7 @@ export default function Sidebar({convo,SetConvo,me,setSelectedConvo}){
 
                         try{
 
-                            let res = await fetch(`http://localhost:3000/api/users/search?q=${encodeURIComponent(query)}`,{
+                            let res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/search?q=${encodeURIComponent(query)}`,{
                                 method:"GET",
 
                                  credentials: "include",  

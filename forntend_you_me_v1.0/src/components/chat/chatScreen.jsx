@@ -15,7 +15,7 @@ export default function ChatScreen({ selectedConvo, Me, onBack ,  socket }) {
 
     try{
 
-      let res = await fetch(`http://localhost:3000/api/delete/${selectedConvo._id}`,{
+      let res = await fetch(`${import.meta.env.VITE_API_URL}/api/delete/${selectedConvo._id}`,{
         method :"POST",
          credentials: "include"
 
@@ -45,7 +45,7 @@ let data = await res.json();
     async function loadMessages() {
       try {
         const res = await fetch(
-          `http://localhost:3000/api/messages/${selectedConvo._id}`,
+          `${import.meta.env.VITE_API_URL}/api/messages/${selectedConvo._id}`,
           { credentials: "include" }
         );
 
@@ -64,32 +64,29 @@ let data = await res.json();
                              }, [selectedConvo?._id]);
 
 
+useEffect(() => {
+  if (!socket || !selectedConvo?._id) return;
 
-                                useEffect(() => {
-                  if (!socket || !selectedConvo?._id) return;
+  const handleNewMessage = (message) => {
+    if (
+      String(message.converasation_id) !== String(selectedConvo._id)
+    ) {
+      return;
+    }
 
-                          const handleNewMessage = (message) => {
+    setMessages((prev) => {
+      const exists = prev.some(
+        (msg) => String(msg._id) === String(message._id)
+      );
 
-                               if (
-                                       String(message.converasation_id) !==
-                                        String(selectedConvo._id)
-                                               ) {
-                                         return;
-                                                   }
-                                         socket.on("newMessage", handleNewMessage);
+      return exists ? prev : [...prev, message];
+    });
+  };
 
-                                    setMessages((prev) => {
-                                        const exists = prev.some(
-                                                (msg) => String(msg._id) === String(newMessage._id)
-                                                              );
+  // Register the listener immediately, not inside the handler.
+  socket.on("newMessage", handleNewMessage);
 
-                                                      if (exists) return prev;
- 
-                                               return [...prev, newMessage];
-                                            });
-                                            };
-
-   
+  
 
                                              return () => {
         socket.off("newMessage", handleNewMessage);
@@ -115,7 +112,7 @@ let data = await res.json();
                                       setSending(true);
 
                                   try {
-                           const res = await fetch("http://localhost:3000/api/message", {
+                           const res = await fetch(`${import.meta.env.VITE_API_URL}/api/message`, {
 
                                                   method: "POST",
                                                   headers: { "Content-Type": "application/json" },
@@ -129,8 +126,11 @@ let data = await res.json();
                                                   if (!res.ok) throw new Error("Could not send message");
 
                                        const saved = await res.json();
-                                  setMessages((prev) => [...prev, saved]);
-                                                setMessageText("");
+                                 setMessages((prev) =>
+                              prev.some((msg) => String(msg._id) === String(saved._id))
+                              ? prev
+                             : [...prev, saved]
+                                       );
 
                                     } 
                                     

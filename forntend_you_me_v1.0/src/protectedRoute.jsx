@@ -14,7 +14,7 @@ export default function ProtectedRoute() {
 
                     try{
 
-                        const res = await fetch("http://localhost:3000/api/auth/me",{
+                        const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/me`,{
 
                             credentials : "include"
                         });

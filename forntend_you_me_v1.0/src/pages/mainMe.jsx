@@ -21,7 +21,7 @@ export default function MainMe(){
  
 
                       useEffect(() => {
-                           const socket = io("http://localhost:3000", {
+                           const socket = io(`${import.meta.env.VITE_API_URL}`, {
                           withCredentials: true
                             });
 
@@ -90,7 +90,7 @@ document.addEventListener("touchstart", sendActivity);
   
                     const Userinfo  = async()=>{
 
-              try{ const res = await fetch("http://localhost:3000/api/auth/me",{
+              try{ const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/me`,{
 
                     method :"GET",
                     credentials :"include"
@@ -113,7 +113,7 @@ document.addEventListener("touchstart", sendActivity);
 
                 try{
 
-                  const res = await fetch("http://localhost:3000/api/conversation/convo/all",{
+                  const res = await fetch(`${import.meta.env.VITE_API_URL}/api/conversation/convo/all`,{
                     method:"GET",
                     credentials:"include"
                   })
