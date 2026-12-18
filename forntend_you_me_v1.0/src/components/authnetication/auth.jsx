@@ -27,7 +27,7 @@ const nevigate = useNavigate();
     e.preventDefault();
 
     try{
-            let res = await fetch(ToggleLogin?`${import.meta.env.VITE_API_URL}/api/auth/regi`:`${import.meta.env.VITE_API_URL}/api/auth/login`,{
+            let res = await fetch(ToggleLogin?`"https://miyu-chat.onrender.com/api/auth/regi"`:`${import.meta.env.VITE_API_URL}/api/auth/login`,{
 
                 method: "POST",
 
